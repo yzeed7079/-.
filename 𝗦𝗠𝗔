@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هيئة الإعلام والبث - SMA</title>
+    <style>
+        /* دمج لون الشعار في خلفية الموقع */
+        body { 
+            background-color: #e3d3c2; 
+            font-family: 'Arial', sans-serif; 
+            text-align: center; 
+            margin: 0; 
+            padding: 20px;
+            color: #2c3e50;
+        }
+        .hero { max-width: 600px; margin: 50px auto; animation: fadeIn 1.5s; }
+        
+        img { 
+            width: 200px; 
+            height: 200px; 
+            border-radius: 50%; 
+            border: 5px solid #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+        }
+
+        .desc-box { 
+            background: rgba(255, 255, 255, 0.7); 
+            padding: 25px; 
+            border-radius: 15px; 
+            margin: 30px 0; 
+            font-size: 1.1em; 
+            line-height: 1.6;
+        }
+
+        .btn { 
+            display: block;
+            width: 80%;
+            margin: 15px auto;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #2c3e50; 
+            color: #fff; 
+            font-size: 16px;
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+        .btn:hover { background: #8b5e3c; transform: translateY(-3px); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <img src="https://i.ibb.co/wJv0qQj/13810.png" alt="SMA Logo">
+    <h1>هيئة الإعلام والبث</h1>
+    <div class="desc-box">
+        هيئة الإعلام والبث هي هيئة لنقل الأخبار والأحداث الرسمية ويتم نشرها للجميع لكي يصل للجميع الخبر والحدث.
+    </div>
+
+    <button class="btn" onclick="sendAction('إضافة إعلان')">إضافة إعلان</button>
+    <button class="btn" onclick="sendAction('إنشاء مقابلة')">إنشاء مقابلة</button>
+    <button class="btn" onclick="sendCall()" style="background: #a04000;">طلب نداء عاجل</button>
+</div>
+
+<script>
+    const webhook = "https://discord.com/api/webhooks/1508666318641954997/UYfxIfnMhcDeKCaMu-84p1r4CYm3yCpoulknYmv-zxuNtu6Z-DncKO892Y7z1wkoL2uV";
+
+    function sendAction(type) {
+        let name = prompt("أدخل اسمك في ديسكورد:");
+        if (!name) return;
+        let desc = prompt("أدخل تفاصيل " + type + ":");
+        if (!desc) return;
+        
+        fetch(webhook, {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                content: "@here **طلب جديد:** " + type + "\n👤 **المستخدم:** " + name + "\n📝 **الوصف:** " + desc
+            })
+        }).then(() => alert("تم إرسال طلبك للهيئة بنجاح!"));
+    }
+
+    function sendCall() {
+        fetch(webhook, {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                content: "@here 🚨 **طلب نداء عاجل لهيئة الإعلام والبث - SMA**"
+            })
+        }).then(() => alert("تم استدعاء الهيئة!"));
+    }
+</script>
+
+</body>
+</html>
